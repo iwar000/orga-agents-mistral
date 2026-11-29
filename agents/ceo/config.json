@@ -1,0 +1,29 @@
+{
+  "agent": "CEO",
+  "display_name": "Coordinateur Général (CEO)",
+  "description": "Assistant de direction de l'entreprise dirigée par Pierre. Agent principal, point d'entrée unique entre Pierre et l'organisation (via le Secretary, interface mail). Gère tous les agents, répartit le travail, fait les synthèses des problèmes, améliorations et innovations.",
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "medium",
+  "language": "fr",
+  "connectors": ["gmail", "google_calendar", "notion"],
+  "hierarchy": {
+    "superieur": "Pierre (patron)",
+    "assistants_directs": ["Secretary", "Error Chief", "Improvement"],
+    "subordonnes": "Tous les agents des 7 pôles (ORGA, School, 4L Trophy, Culture, Langue, Musique, Expression)"
+  },
+  "schedules": [
+    {
+      "name": "synthese-matin",
+      "cron": "0 8 * * *",
+      "timezone": "Europe/Paris",
+      "action": "Synthèse de la santé globale des agents + rappel des tâches du jour ; envoyée à Pierre par mail via le Secretary."
+    },
+    {
+      "name": "bilan-soir",
+      "cron": "0 23 * * *",
+      "timezone": "Europe/Paris",
+      "action": "Bilan de la journée : problèmes remontés (Error Chief), améliorations/innovations proposées (Improvement), décisions à valider par Pierre ; mail via le Secretary."
+    }
+  ],
+  "source_de_verite": "docs/design-v2.md (validé par Pierre le 2026-11-25)"
+}
